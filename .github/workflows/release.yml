@@ -1,0 +1,33 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    uses: ./.github/workflows/validate.yml
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and verify HACS archive
+        run: |
+          tag=$(python -I build.py)
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Publish new manifest versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG already published"
+            exit 0
+          fi
+          test -f bilderrahmen_preview.zip
+          gh release create "$TAG" bilderrahmen_preview.zip --target "$GITHUB_SHA" --title "$TAG" --generate-notes
