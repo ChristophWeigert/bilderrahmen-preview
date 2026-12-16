@@ -1,0 +1,2 @@
+{"config":{"step":{"user":{"title":"Bilderrahmen Vorschau","description":"Fotoquelle des Rahmens ausw\u00e4hlen. Das Bilderrahmen-Skript speichert die Vorschau unter Meine Medien.","data":{"entity_id":"Foto"}}},"abort":{"already_configured":"Die Vorschau ist bereits eingerichtet."}}}
+

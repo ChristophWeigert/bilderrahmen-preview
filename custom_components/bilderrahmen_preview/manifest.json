@@ -1,0 +1,14 @@
+{
+  "domain": "bilderrahmen_preview",
+  "name": "Bilderrahmen Vorschau",
+  "codeowners": ["@ChristophWeigert"],
+  "config_flow": true,
+  "dependencies": ["image"],
+  "documentation": "https://github.com/ChristophWeigert/bilderrahmen-preview",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ChristophWeigert/bilderrahmen-preview/issues",
+  "requirements": ["odl-renderer==0.5.18", "py-opendisplay==8.16.0", "epaper-dithering==7.1.0"],
+  "single_config_entry": true,
+  "version": "1.1.0"
+}

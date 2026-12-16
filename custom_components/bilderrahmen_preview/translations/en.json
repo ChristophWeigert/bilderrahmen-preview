@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Bilderrahmen Vorschau","description":"Choose the photo used by the frame script. Run the script to save a preview in My Media.","data":{"entity_id":"Photo"}}},"abort":{"already_configured":"The preview is already configured."}}}
